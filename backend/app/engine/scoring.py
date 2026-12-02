@@ -10,7 +10,7 @@ def clamp(x, lo, hi):
 
 def band(score: int, pack: dict) -> str:
     b = pack["score"]["bands"]
-    return "high" if score >= b["high"] else "medium" if score >= b["medium"] else "low"
+    return "high" if score > b["high"] else "medium" if score >= b["medium"] else "low"
 
 
 def score(contract, activity: list[float], signals: list, pack: dict, today: Optional[dt.date] = None) -> dict:
